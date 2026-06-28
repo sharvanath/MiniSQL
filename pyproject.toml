@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "minisql-db"
+version = "0.1.0"
+description = "A self-contained, serverless relational database engine stored in one portable file."
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{ name = "MiniSQL" }]
+license = { text = "MIT" }
+keywords = ["database", "sql", "embedded", "serverless"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Database :: Database Engines/Servers",
+]
+
+[project.scripts]
+minisql = "minisql.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["minisql*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
